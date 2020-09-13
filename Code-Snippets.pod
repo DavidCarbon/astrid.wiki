@@ -1,0 +1,235 @@
+<h1 class="title">Customize the excerpt</h1>
+
+<p> By using this snippet you can replace the [...] from your posts excerpts with a link to your post.</p> 
+
+<pre class="prettyprint prettyprinted" style=""><span class="kwd">function</span><span class="pln"> your_custom_excerpt_more</span><span class="pun">(</span><span class="pln">$more</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
+    </span><span class="kwd">global</span><span class="pln"> $post</span><span class="pun">;</span><span class="pln">
+    </span><span class="kwd">return</span><span class="pln"> </span><span class="str">'&lt;a class="moretag" href="'</span><span class="pun">.</span><span class="pln"> get_permalink</span><span class="pun">(</span><span class="pln">$post</span><span class="pun">-&gt;</span><span class="pln">ID</span><span class="pun">)</span><span class="pln"> </span><span class="pun">.</span><span class="pln"> </span><span class="str">'"&gt; Continue reading&lt;/a&gt;'</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span><span class="pln">
+add_filter</span><span class="pun">(</span><span class="str">'excerpt_more'</span><span class="pun">,</span><span class="pln"> </span><span class="str">'your_custom_excerpt_more'</span><span class="pun">,</span><span class="pln"> </span><span class="lit">11</span><span class="pun">);</span></pre>
+
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a PHP snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/code-snippets/">this plugin</a>.</em> 
+</div>
+
+<h1 class="title">Hide page title on single pages</h1>
+
+<p> Use this to hide the&nbsp;page title&nbsp;on all single&nbsp;pages: </p> 
+
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">page </span><span class="pun">.</span><span class="pln">hentry </span><span class="pun">.</span><span class="pln">entry</span><span class="pun">-</span><span class="pln">header </span><span class="pun">{</span><span class="pln">
+    display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+
+<p> To hide it just on one specific page, use the page ID like this: </p> 
+
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">page</span><span class="pun">-</span><span class="pln">id</span><span class="pun">-</span><span class="lit">346</span><span class="pln"> </span><span class="pun">.</span><span class="pln">hentry </span><span class="pun">.</span><span class="pln">entry</span><span class="pun">-</span><span class="pln">header </span><span class="pun">{</span><span class="pln">
+    display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+
+<p> Tip: replace 346 with the actual ID of your page. You can find the ID in the URL bar when you edit your page. </p> 
+
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+
+<h1 class="title">Insert telephone number in header on mobiles</h1>
+ 
+<p> You can use the following code to insert a clickable telephone number right before the header on mobiles devices. This way, your visitors can simply click the number to call you directly. </p> 
+
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
+
+	</span><span class="kwd">var</span><span class="pln"> telNumber </span><span class="pun">=</span><span class="pln"> </span><span class="str">'123.456.789'</span><span class="pun">;</span><span class="pln"> </span><span class="com">//Change this to your phone number. (keep the quotes)</span><span class="pln">
+	</span><span class="kwd">var</span><span class="pln"> beforeNumber </span><span class="pun">=</span><span class="pln"> </span><span class="str">'Call us at  '</span><span class="pun">;</span><span class="pln"> </span><span class="com">//Some text that shows up before the number. (keep the quotes)</span><span class="pln">
+
+	</span><span class="com">//Nothing to change under this line</span><span class="pln">
+	</span><span class="kwd">if</span><span class="pln"> </span><span class="pun">(</span><span class="pln">window</span><span class="pun">.</span><span class="pln">matchMedia</span><span class="pun">(</span><span class="str">'(max-width: 991px)'</span><span class="pun">).</span><span class="pln">matches</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
+		$</span><span class="pun">(</span><span class="pln"> </span><span class="str">'&lt;div class="mobilePhone" style="text-align:center;font-size:18px;padding:10px;"&gt;&lt;a href="tel:'</span><span class="pln"> </span><span class="pun">+</span><span class="pln"> telNumber </span><span class="pun">+</span><span class="pln"> </span><span class="str">'"&gt;'</span><span class="pln"> </span><span class="pun">+</span><span class="pln"> beforeNumber </span><span class="pun">+</span><span class="pln"> telNumber </span><span class="pun">+</span><span class="pln"> </span><span class="str">'&lt;/a&gt;&lt;/div&gt;'</span><span class="pun">).</span><span class="pln">insertBefore</span><span class="pun">(</span><span class="str">'.site-header'</span><span class="pun">);</span><span class="pln">
+	</span><span class="pun">}</span><span class="pln">
+</span><span class="pun">});</span></pre> 
+
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+
+<h1 class="title">Remove post navigation</h1>
+
+<p> You can use the following code to remove the post navigation on single posts: </p> 
+
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">post</span><span class="pun">-</span><span class="pln">navigation </span><span class="pun">{</span><span class="pln">
+	display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<p> You can use the following code to remove the posts navigation on your blog index: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">posts</span><span class="pun">-</span><span class="pln">navigation </span><span class="pun">{</span><span class="pln">
+	display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+
+<h1 class="title">Hide post title and meta on single posts</h1>
+
+<p> Use this to hide the whole post header (title + date, author, categories) on all single posts: </p> 
+
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">single</span><span class="pun">-</span><span class="pln">post </span><span class="pun">.</span><span class="pln">hentry </span><span class="pun">.</span><span class="pln">entry</span><span class="pun">-</span><span class="pln">header </span><span class="pun">{</span><span class="pln">
+    display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<p> To hide it just on one specific post, use the post ID like this: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">postid</span><span class="pun">-</span><span class="lit">144</span><span class="pln"> </span><span class="pun">.</span><span class="pln">hentry </span><span class="pun">.</span><span class="pln">entry</span><span class="pun">-</span><span class="pln">header </span><span class="pun">{</span><span class="pln">
+    display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+
+<p> <em>Tip: replace 144 with the actual ID of your post. You can find the ID in the URL bar when you edit your post.</em> </p> 
+
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+
+
+        <h1 class="title">Link header image to your homepage</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> Here is how you can wrap your header image in a link that will point to your homepage: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln"> 
+	</span><span class="kwd">var</span><span class="pln"> homeLink </span><span class="pun">=</span><span class="pln"> $</span><span class="pun">(</span><span class="str">'.site-header .col-md-4 a'</span><span class="pun">).</span><span class="pln">attr</span><span class="pun">(</span><span class="str">'href'</span><span class="pun">);</span><span class="pln">
+	$</span><span class="pun">(</span><span class="pln"> </span><span class="str">'.header-image'</span><span class="pln"> </span><span class="pun">).</span><span class="pln">wrap</span><span class="pun">(</span><span class="pln"> </span><span class="str">'&lt;a href="'</span><span class="pln"> </span><span class="pun">+</span><span class="pln"> homeLink </span><span class="pun">+</span><span class="pln"> </span><span class="str">'"&gt;&lt;/a&gt;'</span><span class="pln"> </span><span class="pun">);</span><span class="pln"> 
+</span><span class="pun">});</span></pre> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+
+
+        <h1 class="title">Change preloader background</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> Use this snippet to change the background color for your preloader screen. Change <strong>#4D5156</strong> to the color you want. </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">preloader </span><span class="pun">{</span><span class="pln">
+   background</span><span class="pun">-</span><span class="pln">color</span><span class="pun">:</span><span class="pln"> </span><span class="com">#4D5156;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+
+
+        <h1 class="title">Remove/change header overlay - Astrid</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> To remove the header overlay completely: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">header</span><span class="pun">-</span><span class="pln">image</span><span class="pun">::</span><span class="pln">after </span><span class="pun">{</span><span class="pln">
+      display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<p> To change its opacity: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">header</span><span class="pun">-</span><span class="pln">image</span><span class="pun">::</span><span class="pln">after </span><span class="pun">{</span><span class="pln">
+      background</span><span class="pun">-</span><span class="pln">color</span><span class="pun">:</span><span class="pln"> rgba</span><span class="pun">(</span><span class="lit">37</span><span class="pun">,</span><span class="pln"> </span><span class="lit">46</span><span class="pun">,</span><span class="pln"> </span><span class="lit">53</span><span class="pun">,</span><span class="pln"> </span><span class="lit">0.9</span><span class="pun">);</span><span class="pln"> </span><span class="com">/* Change 0.9 to the value you want */</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+
+
+        <h1 class="title">Hide preloader</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> This is how you can hide the preloader on all devices: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">preloader </span><span class="pun">{</span><span class="pln">
+   display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<p> This how you can hide the preloader only on smaller devices: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="lit">@media</span><span class="pln"> only screen </span><span class="kwd">and</span><span class="pln"> </span><span class="pun">(</span><span class="pln">max</span><span class="pun">-</span><span class="pln">width</span><span class="pun">:</span><span class="pln"> </span><span class="lit">1024px</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
+   </span><span class="pun">.</span><span class="pln">preloader </span><span class="pun">{</span><span class="pln">
+      display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+   </span><span class="pun">}</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+    
+
+        <h1 class="title">Remove links from projects</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+<p> You can use the following code to unlink all projects: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln"> 
+	$</span><span class="pun">(</span><span class="str">'.project-item a, .item-work a, .project-content a, .portfolio-item a'</span><span class="pun">).</span><span class="pln">removeAttr</span><span class="pun">(</span><span class="str">'href'</span><span class="pun">);</span><span class="pln">
+</span><span class="pun">});</span></pre> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+
+
+        <h1 class="title">Unmute video header</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> This snippet will unmute the header video. Please note that this snippet works only for self-hosted videos, not for Youtube videos.</p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
+    $</span><span class="pun">(</span><span class="str">'.wp-custom-header video'</span><span class="pun">).</span><span class="pln">prop</span><span class="pun">(</span><span class="str">'muted'</span><span class="pun">,</span><span class="pln"> </span><span class="kwd">false</span><span class="pun">);</span><span class="pln">
+</span><span class="pun">});</span></pre>
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+    
+
+        <h1 class="title">Add a second header button - Astrid</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> Use this code to add a second button for your header: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
+   </span><span class="kwd">var</span><span class="pln"> myButton </span><span class="pun">=</span><span class="pln"> </span><span class="str">'&lt;a href="http://example.org" class="button header-button" style="margin-left:5px;"&gt;My Button&lt;/a&gt;'</span><span class="pun">;</span><span class="pln">
+   $</span><span class="pun">(</span><span class="pln"> </span><span class="str">'.header-info .container'</span><span class="pln"> </span><span class="pun">).</span><span class="pln">append</span><span class="pun">(</span><span class="pln">myButton</span><span class="pun">);</span><span class="pln">
+   $</span><span class="pun">(</span><span class="pln"> </span><span class="str">'.header-info .container a'</span><span class="pln"> </span><span class="pun">).</span><span class="pln">css</span><span class="pun">(</span><span class="str">'display'</span><span class="pun">,</span><span class="pln"> </span><span class="str">'inline-block'</span><span class="pun">);</span><span class="pln">
+</span><span class="pun">});</span></pre> 
+<p> <em>Tips: </em> </p> 
+<ol> 
+ <li><em>replace <strong>http://example.org</strong> with the URL you want the button to link to.</em></li> 
+ <li><em>make sure you set a mobile header image with enough height to accommodate this new button (Customize &gt; Header Area &gt; Header Image &gt; Small Screens Header Image)</em></li> 
+</ol> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+    
+
+        <h1 class="title">Wrap client logos in links</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> Use this code to wrap each of your client images in a link. Make sure you change the links. </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln"> 
+   $</span><span class="pun">(</span><span class="pln"> </span><span class="str">'.client-area .client:nth-of-type(1) img'</span><span class="pln"> </span><span class="pun">).</span><span class="pln">wrap</span><span class="pun">(</span><span class="pln"> </span><span class="str">'&lt;a target="_blank" href="http://firstclientlink.com"&gt;&lt;/a&gt;'</span><span class="pln"> </span><span class="pun">);</span><span class="pln"> 
+   $</span><span class="pun">(</span><span class="pln"> </span><span class="str">'.client-area .client:nth-of-type(2) img'</span><span class="pln"> </span><span class="pun">).</span><span class="pln">wrap</span><span class="pun">(</span><span class="pln"> </span><span class="str">'&lt;a target="_blank" href="http://secondclientlink.com"&gt;&lt;/a&gt;'</span><span class="pln"> </span><span class="pun">);</span><span class="pln"> 
+   $</span><span class="pun">(</span><span class="pln"> </span><span class="str">'.client-area .client:nth-of-type(3) img'</span><span class="pln"> </span><span class="pun">).</span><span class="pln">wrap</span><span class="pun">(</span><span class="pln"> </span><span class="str">'&lt;a target="_blank" href="http://thirdclientlink.com"&gt;&lt;/a&gt;'</span><span class="pln"> </span><span class="pun">);</span><span class="pln">
+   </span><span class="com">//Etc. Copy as many times as needed</span><span class="pln">
+</span><span class="pun">});</span></pre> 
+<p> <em>Tip: Keep in mind to revisit your code and change the links if you add more clients.</em> </p> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+    
+
+        <h1 class="title">Remove row overlay - Astrid</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> Use this snippet to remove the overlay for <strong>all</strong> rows: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pun">.</span><span class="pln">page</span><span class="pun">-</span><span class="kwd">template</span><span class="pun">-</span><span class="pln">page_widgetized section </span><span class="pun">.</span><span class="pln">row</span><span class="pun">-</span><span class="pln">overlay </span><span class="pun">{</span><span class="pln">
+&nbsp; &nbsp; &nbsp; &nbsp;display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<p> To remove the overlay just for a <strong>specific</strong> row, use and adapt this snippet: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="com">#yoursectionid .row-overlay {</span><span class="pln">
+&nbsp; &nbsp; &nbsp; &nbsp;display</span><span class="pun">:</span><span class="pln"> none</span><span class="pun">;</span><span class="pln">
+</span><span class="pun">}</span></pre> 
+<p> <em>Tip: Set an ID for your row from the widget styling options found in Customize &gt; Widgets, then replace&nbsp;<strong>yoursectionid</strong> with your actual ID.</em> </p> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a CSS snippet. If you don't have a child theme or don't know how to use one, we recommend that you add this snippet in Customize &gt; Additional CSS</em>. 
+</div>
+    
+
+        <h1 class="title">Remove links from titles</h1>
+    
+        <a href="javascript:window.print()" class="printArticle" title="Print this article" aria-label="Print this Article"><i class="icon-print"></i></a>
+        <p> This snippet will remove the links from your services titles: </p> 
+<pre class="prettyprint prettyprinted" style=""><span class="pln">jQuery</span><span class="pun">(</span><span class="kwd">function</span><span class="pun">(</span><span class="pln">$</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln"> 
+   $</span><span class="pun">(</span><span class="str">".service-title a"</span><span class="pun">).</span><span class="pln">contents</span><span class="pun">().</span><span class="pln">unwrap</span><span class="pun">();</span><span class="pln">
+</span><span class="pun">});</span></pre> 
+<p> To adapt it for the other widgets, you can replace in the code&nbsp;<strong>service</strong> with <strong>employee</strong>, <strong>project</strong>&nbsp;or&nbsp;<strong>testimonial</strong>. </p> 
+<div class="callout-yellow dashed"> 
+ <em><strong> INFO:</strong> This is a JS snippet. If you don't have a child theme or don't know how to use one, we recommend that you use <a target="_blank" href="https://wordpress.org/plugins/tc-custom-javascript/">this plugin</a>.</em> 
+</div>
+    
